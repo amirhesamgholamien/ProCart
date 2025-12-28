@@ -35,6 +35,32 @@ services:
     depends_on:
       - db
 
+  redis:
+    container_name: redis
+    image: redis:7-alpine
+    ports:
+      - 6379:6379
+    restart: always
+
+
+  celery_worker:
+    container_name: celery_worker
+    build:
+      context: .
+      dockerfile: ./dockerfiles/dev/django/Dockerfile
+    volumes:
+      - ./core:/usr/src/app
+    working_dir: /usr/src/app
+    # دستور اجرای سلری (نام پروژه شما را core فرض کردم)
+    command: celery -A core worker --loglevel=info
+    env_file:
+      - ./envs/dev/django/.env
+    depends_on:
+      - db
+      - redis
+      - backend
+    restart: always
+
   smtp4dev:
     image: rnwood/smtp4dev:v3
     restart: always
