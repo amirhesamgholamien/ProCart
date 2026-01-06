@@ -6,3 +6,4 @@ psycopg-binary==3.3.2
 python-decouple==3.8
 sqlparse==0.5.5
 typing_extensions==4.15.0
+pillow==12.1.0
