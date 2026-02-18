@@ -80,7 +80,7 @@
                             <a class="nav-link " href="/product-overview.html">بررسی اجمالی محصولات</a>
                         </li> -->
                         <li class="nav-item">
-                            <a class="nav-link " href="/product-overview.html">لیست محصولات</a>
+                            <a class="nav-link " href="{% url 'shop:product-list' %}">لیست محصولات</a>
                         </li>
                         <li class="nav-item">
                             <a class="nav-link " href="{% url 'website:about' %}">درباره ما</a>
@@ -473,6 +473,9 @@
     </div>
     <!-- ========== END SECONDARY CONTENTS ========== -->
 
+    <!-- js Jquery -->
+    <script src="{% static 'js/jquery.min.js' %}"></script>
+    
     <!-- JS Implementing Plugins -->
     <script src="{% static 'js/vendor.min.js' %}"></script>
 
