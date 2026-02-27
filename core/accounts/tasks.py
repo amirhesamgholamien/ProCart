@@ -1,5 +1,5 @@
 from celery import shared_task
-from django.core.mail import send_mail
+from django.core.mail import send_mail, get_connection, EmailMultiAlternatives
 from django.conf import settings
 from django.template.loader import render_to_string
 from django.utils.html import strip_tags
@@ -28,5 +28,32 @@ def send_password_reset_email_task(user_email, reset_link):
         plain_message,
         from_email,
         recipient_list,
-        html_message=html_message  # این خط جادو می‌کنه!
+        html_message=html_message  
     )
+    
+
+    from_email = settings.DEFAULT_FROM_EMAIL
+    
+    connection = get_connection()
+    connection.open()
+
+    users = NewsLettersModel.objects.filter(id__in=user_id_list)
+    emails = []
+
+    for user in users:
+        context = {
+            'subject': subject,
+            'message': message,
+            'un_sub_link': f"{settings.BASE_URL}/accounts/newsletter-unsubscribe/{user.conf_num}/",
+        }
+       
+        html_message = render_to_string('accounts/email/newsletter_bulk_email.html', context)
+        text_message = strip_tags(html_message)
+
+        msg = EmailMultiAlternatives(subject, text_message, from_email, [user.email], connection=connection)
+        msg.attach_alternative(html_message, "text/html")
+       
+        emails.append(msg)
+
+    connection.send_messages(emails)
+    connection.close()

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        /* استایل‌های پایه برای اطمینان از نمایش درست در موبایل */
+        .email-body {
+            font-family: 'Tahoma', Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333333;
+            background-color: #f9f9f9;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+        }
+        .header {
+            background-color: #2c3e50;
+            padding: 20px;
+            text-align: center;
+            color: #ffffff;
+        }
+        .content {
+            padding: 30px;
+            text-align: center;
+        }
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #27ae60;
+            color: #ffffff !important;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+        .footer {
+            padding: 15px;
+            font-size: 12px;
+            color: #888888;
+            text-align: center;
+            background-color: #f1f1f1;
+        }
+    </style>
+</head>
+<body class="email-body">
+
+    <div class="container">
+        <div class="header">
+            <h1 style="margin: 0; font-size: 24px;">خوش آمدید!</h1>
+        </div>
+
+        <div class="content">
+            <p>سلام،</p>
+            <p>از اینکه به خبرنامه ما پیوستید بسیار خوشحالیم. برای نهایی کردن عضویت ایمیل <strong>{{ user_email }}</strong>، لطفاً روی دکمه زیر کلیک کنید:</p>
+            
+            <a href="{{ sub_link }}" class="btn">تایید عضویت در خبرنامه</a>
+
+            <p style="margin-top: 30px; font-size: 13px; color: #666;">
+                اگر دکمه بالا کار نمی‌کند، می‌توانید لینک زیر را کپی و در مرورگر خود باز کنید:
+                <br>
+                <span style="color: #3498db;">{{ sub_link }}</span>
+            </p>
+        </div>
+
+        <div class="footer">
+            این ایمیل به درخواست شما برای عضویت در خبرنامه ارسال شده است. <br>
+            اگر شما این درخواست را نداده‌اید، می‌توانید این ایمیل را نادیده بگیرید.
+        </div>
+
+    </div>
+
+</body>
+</html>

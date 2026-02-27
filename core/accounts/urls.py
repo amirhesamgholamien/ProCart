@@ -15,8 +15,9 @@ urlpatterns = [
     # ۲. صفحه‌ای که به کاربر می‌گوید: "ایمیل را چک کن"
     path('password-reset/done/', views.PasswordResetDoneView.as_view(),name='password-reset-done'),
 
-
     path('password-reset-complete/', 
     auth_views.PasswordResetCompleteView.as_view(template_name="accounts/password_reset_complete.html"), 
     name='password-reset-complete'),
+
+   
 ]

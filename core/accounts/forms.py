@@ -1,8 +1,7 @@
-from .tasks import send_password_reset_email_task  # تسکی که با هم نوشتیم
+from .tasks import send_password_reset_email_task  # تسکی که نوشتیم
 from django.contrib.auth.forms import PasswordResetForm
 from django.contrib.auth import forms as auth_forms
 from django.forms import ValidationError
-
 
 class AuthenticationForm(auth_forms.AuthenticationForm):
     def confirm_login_allowed(self, user):
@@ -30,3 +29,5 @@ class CeleryPasswordResetForm(PasswordResetForm):
 
         # سپردن ارسال به سلری
         send_password_reset_email_task.delay(to_email, reset_url)
+
+

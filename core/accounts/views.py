@@ -1,11 +1,10 @@
-from django.shortcuts import render
+
 from django.contrib.auth import views as auth_views
 from django.views import View
 from accounts.forms import AuthenticationForm
 # Create your views here.
-from .forms import CeleryPasswordResetForm # فرمی که الان ساختیم
+from .forms import CeleryPasswordResetForm
 from django.urls import reverse_lazy
-
 
 
 class LoginView(auth_views.LoginView):
@@ -28,3 +27,4 @@ class CustomPasswordResetConfirmView(auth_views.PasswordResetConfirmView):
 
 class PasswordResetDoneView(auth_views.PasswordResetDoneView):
     template_name="accounts/password_reset_done.html"
+

@@ -10,7 +10,7 @@ psycopg[binary]
 
 
 
-
+Pillow
 asgiref==3.11.0
 Django==4.2.27
 django-debug-toolbar==6.1.0

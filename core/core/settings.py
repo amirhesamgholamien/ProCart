@@ -186,3 +186,6 @@ DEFAULT_FROM_EMAIL = 'support@procart.com'
 
 # password reset email config
 PASSWORD_RESET_TIMEOUT = 604800
+
+
+BASE_URL = 'http://127.0.0.1:8000'

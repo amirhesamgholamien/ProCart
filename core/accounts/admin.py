@@ -1,7 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
 from .models import User, Profile
-
 # Register your models here.
 
 
@@ -66,6 +65,7 @@ class CustomProfileAdmin(admin.ModelAdmin):
     model = Profile
     list_display = ("id", "user", "first_name", "last_name", "phone_number")
     search_fields = ("user",)
+
 
 admin.site.register(Profile, CustomProfileAdmin)
 admin.site.register(User, CustomUserAdmin)
